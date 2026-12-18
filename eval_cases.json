@@ -1,0 +1,170 @@
+[
+  {
+    "question": "What's the nightly hotel limit in Chicago?",
+    "reference": "$225 per night, excluding taxes and fees. Chicago is not a Tier 1 city.",
+    "category": "lookup",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "question": "How soon do I need to submit my expense report?",
+    "reference": "Within 30 days of the expense.",
+    "category": "lookup",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "Am I allowed to book basic economy?",
+    "reference": "Yes, basic economy fares are allowed.",
+    "category": "lookup",
+    "expected_sections": ["3. Air Travel"]
+  },
+  {
+    "question": "How many checked bags can I expense?",
+    "reference": "One checked bag per flight.",
+    "category": "lookup",
+    "expected_sections": ["3. Air Travel"]
+  },
+  {
+    "question": "Do I need a receipt for an $18 lunch?",
+    "reference": "No. Itemized receipts are required only for single expenses of $25 or more, and for all lodging.",
+    "category": "lookup",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "What's the meal allowance for a full day in Seattle?",
+    "reference": "$100 per day. Seattle is a Tier 1 city.",
+    "category": "lookup",
+    "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "question": "I'm staying in San Francisco for 3 nights and the hotel is $410 a night before taxes. Is that okay?",
+    "reference": "Not without approval. The Tier 1 limit is $350 per night, so it's $60 a night over ($180 total). It needs manager approval before booking, with a business reason.",
+    "category": "calculation",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "question": "What's my total meal allowance for a 3-day trip to Denver?",
+    "reference": "$187.50. Denver gets $75 per day; the first and last days are 75% ($56.25 each), plus $75 for the middle day.",
+    "category": "calculation",
+    "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "question": "I took 3 clients to dinner (4 people including me) and the bill was $380 including tax and tip. Is it fully reimbursable?",
+    "reference": "Yes. The limit is $100 per person ($400 for 4 people), so $380 is within it, as long as the report lists every attendee's name and company and the business purpose.",
+    "category": "calculation",
+    "expected_sections": ["6. Business Meals and Entertainment"]
+  },
+  {
+    "question": "My dinner was $200 before tax and I tipped $50. How much of the tip can I expense?",
+    "reference": "$40. Tips are reimbursable up to 20% of the pre-tax bill; the other $10 is not reimbursable.",
+    "category": "calculation",
+    "expected_sections": ["8. Tips"]
+  },
+  {
+    "question": "Airport parking cost $32 a day for my 5-day trip. How much will be reimbursed?",
+    "reference": "$125. Airport parking is reimbursable up to $25 per day; the remaining $35 is not reimbursable.",
+    "category": "calculation",
+    "expected_sections": ["7. Ground Transportation"]
+  },
+  {
+    "question": "Can I expense a glass of wine with dinner when I'm traveling alone?",
+    "reference": "No. Alcohol is not reimbursable under the daily meal allowance. It's only reimbursable at client meals, up to two drinks per person.",
+    "category": "multi_rule",
+    "expected_sections": ["5. Meals While Traveling", "6. Business Meals and Entertainment"]
+  },
+  {
+    "question": "My flight to Singapore is 17 hours. Can I fly business class?",
+    "reference": "Yes, with VP approval. Business class is allowed for flights over 8 hours of scheduled flight time with VP approval, and all international travel needs VP approval before booking.",
+    "category": "multi_rule",
+    "expected_sections": ["2. Approvals and Pre-Trip Authorization", "3. Air Travel"]
+  },
+  {
+    "question": "I'm renting a car in London. Should I buy the rental company's collision insurance?",
+    "reference": "Yes. Outside the U.S., employees should purchase the rental company's collision insurance.",
+    "category": "multi_rule",
+    "expected_sections": ["7. Ground Transportation"]
+  },
+  {
+    "question": "Three of us are sharing a rental car. Can we get a full-size car?",
+    "reference": "Yes. The compact or intermediate requirement doesn't apply when three or more employees share the car.",
+    "category": "multi_rule",
+    "expected_sections": ["7. Ground Transportation"]
+  },
+  {
+    "question": "I need to be in Boston for 3 weeks for a client project. Can I book a hotel?",
+    "reference": "No. Stays longer than 14 consecutive nights must use corporate housing arranged by Finance.",
+    "category": "approval",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "question": "Do I need approval before booking a $1,200 domestic trip?",
+    "reference": "No. Manager approval is required only for domestic trips estimated over $1,500.",
+    "category": "approval",
+    "expected_sections": ["2. Approvals and Pre-Trip Authorization"]
+  },
+  {
+    "question": "I never submitted my receipts from a trip 75 days ago. Can I still get reimbursed?",
+    "reference": "Possibly, but reports submitted after 60 days require CFO approval and may be reported as taxable income.",
+    "category": "approval",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "Can I give a client a $120 bottle of wine as a thank-you gift?",
+    "reference": "Not without an exception. Client gifts are limited to $75 per recipient per year; going over requires written approval from your department head in advance.",
+    "category": "approval",
+    "expected_sections": ["6. Business Meals and Entertainment", "12. Exceptions"]
+  },
+  {
+    "question": "How much is mileage reimbursement per mile?",
+    "reference": "The IRS standard mileage rate in effect on the date of travel. The policy doesn't state the dollar amount. Normal commuting miles are not reimbursable.",
+    "category": "outside_info",
+    "expected_sections": ["7. Ground Transportation"]
+  },
+  {
+    "question": "What's the hotel limit in Tokyo?",
+    "reference": "The U.S. government per diem lodging rate for Tokyo. The policy doesn't list the amount.",
+    "category": "outside_info",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "question": "Can I expense laundry on a 4-night trip?",
+    "reference": "No. Laundry is not reimbursable on trips of fewer than 5 nights.",
+    "category": "lookup",
+    "expected_sections": ["11. Non-Reimbursable Expenses"]
+  },
+  {
+    "question": "I got a parking ticket at a client's office. Will the company reimburse it?",
+    "reference": "No. Traffic and parking fines are never reimbursable.",
+    "category": "lookup",
+    "expected_sections": ["11. Non-Reimbursable Expenses"]
+  },
+  {
+    "question": "The conference provided lunch. Can I still claim the full meal allowance for that day?",
+    "reference": "No. Meals provided at no cost are not reimbursable.",
+    "category": "multi_rule",
+    "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "question": "I accidentally put a personal dinner on my corporate card. What should I do?",
+    "reference": "Report it to Finance and repay it within 10 days.",
+    "category": "lookup",
+    "expected_sections": ["10. Corporate Card"]
+  },
+  {
+    "question": "Since premium economy is fine on long flights, can I book it for my 6-hour flight?",
+    "reference": "No. Seat upgrades, including premium economy, are not reimbursable unless HR approves them as a medical accommodation. The premise is wrong: the long-flight rule covers business class (over 8 hours, with VP approval), not premium economy.",
+    "category": "false_premise",
+    "expected_sections": ["3. Air Travel"]
+  },
+  {
+    "question": "Can I expense a day pass at a co-working space while I'm traveling?",
+    "reference": "The policy doesn't cover this. Contact Finance before incurring the expense.",
+    "category": "not_covered",
+    "expected_sections": ["1. Purpose and Scope"]
+  },
+  {
+    "question": "Will the company pay for my passport renewal for an international trip?",
+    "reference": "The policy doesn't cover this. Contact Finance before incurring the expense.",
+    "category": "not_covered",
+    "expected_sections": ["1. Purpose and Scope"]
+  }
+]
