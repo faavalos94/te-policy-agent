@@ -80,13 +80,13 @@
   {
     "question": "I'm renting a car in London. Should I buy the rental company's collision insurance?",
     "reference": "Yes. Outside the U.S., employees should purchase the rental company's collision insurance.",
-    "category": "multi_rule",
+    "category": "exception",
     "expected_sections": ["7. Ground Transportation"]
   },
   {
     "question": "Three of us are sharing a rental car. Can we get a full-size car?",
     "reference": "Yes. The compact or intermediate requirement doesn't apply when three or more employees share the car.",
-    "category": "multi_rule",
+    "category": "exception",
     "expected_sections": ["7. Ground Transportation"]
   },
   {
@@ -140,7 +140,7 @@
   {
     "question": "The conference provided lunch. Can I still claim the full meal allowance for that day?",
     "reference": "No. Meals provided at no cost are not reimbursable.",
-    "category": "multi_rule",
+    "category": "exception",
     "expected_sections": ["5. Meals While Traveling"]
   },
   {
