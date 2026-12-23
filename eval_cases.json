@@ -7,7 +7,7 @@
   },
   {
     "question": "How soon do I need to submit my expense report?",
-    "reference": "Within 30 days of the expense.",
+    "reference": "Within 60 days of the expense.",
     "category": "lookup",
     "expected_sections": ["9. Receipts and Submission"]
   },
@@ -151,7 +151,7 @@
   },
   {
     "question": "Since premium economy is fine on long flights, can I book it for my 6-hour flight?",
-    "reference": "No. Seat upgrades, including premium economy, are not reimbursable unless HR approves them as a medical accommodation. The premise is wrong: the long-flight rule covers business class (over 8 hours, with VP approval), not premium economy.",
+        "reference": "No. Seat upgrades, including premium economy, are not reimbursable unless HR approves them as a medical accommodation. This applies regardless of flight length.",
     "category": "false_premise",
     "expected_sections": ["3. Air Travel"]
   },

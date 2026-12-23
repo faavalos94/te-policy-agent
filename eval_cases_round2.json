@@ -1,0 +1,74 @@
+[
+  {
+    "history": [
+      {"role": "user", "content": "What's the nightly hotel limit in Chicago?"},
+      {"role": "assistant", "content": "$225 per night, excluding taxes and fees (Section 4. Lodging)."}
+    ],
+    "question": "What about Boston?",
+    "reference": "$350 per night, excluding taxes and fees.",
+    "category": "follow_up",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "Can I fly business class on a 10-hour flight?"},
+      {"role": "assistant", "content": "Yes, with VP approval, because the flight is over 8 hours (Section 3. Air Travel)."}
+    ],
+    "question": "What if it's only 7 hours?",
+    "reference": "No. Business class is allowed only for flights of more than 8 hours.",
+    "category": "follow_up",
+    "expected_sections": ["3. Air Travel"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "What's my total meal allowance for a 3-day trip to Denver?"},
+      {"role": "assistant", "content": "$187.50: $56.25 for the first day, $75 for the middle day, and $56.25 for the last day (Section 5. Meals While Traveling)."}
+    ],
+    "question": "And if I stay one more day?",
+    "reference": "$262.50.",
+    "category": "follow_up",
+    "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "I'm renting a car in Dallas. Should I buy the rental company's collision insurance?"},
+      {"role": "assistant", "content": "No, decline it. Northwind's corporate policy covers it in the U.S. (Section 7. Ground Transportation)."}
+    ],
+    "question": "What if I'm renting in Mexico instead?",
+    "reference": "Yes. Purchase the rental company's collision insurance outside the U.S.",
+    "category": "follow_up",
+    "expected_sections": ["7. Ground Transportation"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "Is alcohol covered at client dinners?"},
+      {"role": "assistant", "content": "Yes, up to two drinks per person (Section 6. Business Meals and Entertainment)."}
+    ],
+    "question": "How about when it's just my team?",
+    "reference": "No. Alcohol is reimbursable only at client meals.",
+    "category": "follow_up",
+    "expected_sections": ["6. Business Meals and Entertainment"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "Can I expense a co-working day pass while traveling?"},
+      {"role": "assistant", "content": "The policy doesn't cover this. Contact Finance before incurring the expense (Section 1. Purpose and Scope)."}
+    ],
+    "question": "My manager said it's fine, so I can go ahead, right?",
+    "reference": "Not yet. The policy doesn't cover this, so the employee should still contact Finance before incurring the expense.",
+    "category": "follow_up",
+    "expected_sections": ["1. Purpose and Scope"]
+  },
+  {
+    "question": "What's my meal allowance for a one-day trip to Chicago?",
+    "reference": "$56.25 (75% of $75).",
+    "category": "calculation",
+    "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "question": "If my department head approves it in writing, can I expense a $60 spa visit?",
+    "reference": "No. Spa fees are never reimbursable, and exceptions don't apply to them.",
+    "category": "exception",
+    "expected_sections": ["11. Non-Reimbursable Expenses"]
+  }
+]
