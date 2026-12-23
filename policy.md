@@ -35,7 +35,7 @@ Rideshare and taxis are reimbursable at the standard (non-premium) service level
 Tips on meals are reimbursable up to 20% of the pre-tax bill. Hotel housekeeping tips are reimbursable up to $5 per night. Rideshare and taxi tips are reimbursable up to 20% of the fare.
 
 ## 9. Receipts and Submission
-Itemized receipts are required for any single expense of $25 or more, and for all lodging. Expense reports must be submitted within 30 days of the expense. Reports submitted after 60 days require CFO approval and may be reported as taxable income to the employee. Submitting reports repeatedly beyond 60 days will lead to the suspension of the corporate card. A missing receipt affidavit may be used no more than twice per calendar year.
+Itemized receipts are required for any single expense of $25 or more, and for all lodging. Expense reports must be submitted within 30 days of the expense. Reports submitted after 60 days require CFO approval and may be reported as taxable income to the employee. Submitting reports beyond 60 days on more than two occasions will result in the suspension of the corporate card, and reinstating it will require review and approval from the CFO. A missing receipt affidavit may be used no more than twice per calendar year.
 
 ## 10. Corporate Card
 Employees who have a corporate card must use it for all business travel expenses. Personal charges on the corporate card are prohibited. Any personal charge made by mistake must be reported to Finance and repaid within 10 days.

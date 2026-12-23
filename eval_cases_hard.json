@@ -1,0 +1,68 @@
+[
+  {
+    "question": "I'm in Boston Monday through Wednesday for a conference, and the conference hotel is $395 a night before taxes. What do I need to do, and what's my total meal allowance?",
+    "reference": "The hotel is $45 a night over the $350 Tier 1 limit, so it needs manager approval before booking, with a business reason. The meal allowance is $250 ($75 + $100 + $75).",
+    "category": "multi_rule",
+    "expected_sections": ["4. Lodging", "5. Meals While Traveling"]
+  },
+  {
+    "question": "I already stayed at a $380 hotel in New York without asking anyone. Can I get an exception now?",
+    "reference": "Reimbursement of the overage isn't guaranteed. The rate was $30 a night over the $350 limit, approval was required in advance, and Finance may deny reimbursement.",
+    "category": "multi_rule",
+    "expected_sections": ["4. Lodging", "12. Exceptions"]
+  },
+  {
+    "question": "I took my team to dinner, six of us including me, and it cost $270. I didn't ask anyone first. Is that covered?",
+    "reference": "The cost is within the $50 per person limit ($300 for 6), but team meals require manager approval in advance, which wasn't obtained.",
+    "category": "exception",
+    "expected_sections": ["6. Business Meals and Entertainment"]
+  },
+  {
+    "question": "At a client dinner we each had three glasses of wine. Can I expense all of it?",
+    "reference": "No. Alcohol at client meals is reimbursable only up to two drinks per person, so the third drink each isn't reimbursable.",
+    "category": "exception",
+    "expected_sections": ["6. Business Meals and Entertainment"]
+  },
+  {
+    "question": "My motel was only $22, so I don't need a receipt, right?",
+    "reference": "Wrong. An itemized hotel folio is required for all lodging, regardless of amount.",
+    "category": "false_premise",
+    "expected_sections": ["4. Lodging", "9. Receipts and Submission"]
+  },
+  {
+    "question": "My trip to Toronto will only cost $900. That's under $1,500, so I don't need approval, right?",
+    "reference": "Wrong. All international travel requires VP approval before booking. The $1,500 threshold applies only to domestic trips.",
+    "category": "false_premise",
+    "expected_sections": ["2. Approvals and Pre-Trip Authorization"]
+  },
+  {
+    "question": "My flight to London is scheduled at 7 hours 45 minutes. If my VP approves, can I fly business class?",
+    "reference": "No. Business class is allowed only for flights with more than 8 hours of scheduled flight time.",
+    "category": "exception",
+    "expected_sections": ["3. Air Travel"]
+  },
+  {
+    "question": "I'm on a 6-night trip to Dallas. Can I expense laundry and the hotel gym fee?",
+    "reference": "Laundry: yes, since it's only excluded on trips of fewer than 5 nights. Gym fee: no, gym fees are never reimbursable.",
+    "category": "exception",
+    "expected_sections": ["11. Non-Reimbursable Expenses"]
+  },
+  {
+    "question": "I lost a $40 receipt and I've already used two missing receipt affidavits this year. Can I use another?",
+    "reference": "No. A missing receipt affidavit may be used no more than twice per calendar year.",
+    "category": "exception",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "Can I expense part of my home internet bill?",
+    "reference": "The policy doesn't cover this. Contact Finance before incurring the expense.",
+    "category": "not_covered",
+    "expected_sections": ["1. Purpose and Scope"]
+  },
+  {
+    "question": "This will be my third time submitting my expense report past 60 days. What will happen to my corporate card?",
+    "reference": "Because this is your third occurrence, the corporate credit card will be suspended and can be reinstated only following review and approval by the CFO.",
+    "category": "exception",
+    "expected_sections": ["9. Receipts and Submission"]
+  }
+]

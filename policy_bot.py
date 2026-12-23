@@ -11,6 +11,8 @@ vo = voyageai.Client()
 MODEL = "claude-haiku-5-5"
 EMBED_MODEL = "voyage-4-lite"
 TOP_K = 3
+RETRIEVAL_MODE = "top3_plus"  # "top3", "top3_plus", or "full"
+ALWAYS_INCLUDE = ["1. Purpose and Scope", "12. Exceptions"]
 
 SYSTEM_PROMPT = """You answer employee questions about the Northwind Analytics Travel & Expense Policy.
 
@@ -61,6 +63,17 @@ def rank_sections(query_vector, sections, k=TOP_K):
     return [section for _, section in scored[:k]]
 
 
+def select_sections(query_vector, sections, mode=RETRIEVAL_MODE):
+    if mode == "full":
+        return sections
+
+    selected = rank_sections(query_vector, sections)
+    if mode == "top3_plus":
+        found = [s["title"] for s in selected]
+        selected += [s for s in sections if s["title"] in ALWAYS_INCLUDE and s["title"] not in found]
+    return selected
+
+
 def format_sections(sections):
     return "\n\n".join(f"## {s['title']}\n{s['text']}" for s in sections)
 
@@ -83,7 +96,7 @@ def generate_answer(question, retrieved):
 
 
 def answer(question, sections):
-    retrieved = rank_sections(embed_query(question), sections)
+    retrieved = select_sections(embed_query(question), sections)
     return generate_answer(question, retrieved), retrieved
 
 
