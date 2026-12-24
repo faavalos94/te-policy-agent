@@ -1,0 +1,8 @@
+[
+  {
+    "question": "I'm in Chicago for a week and a conference gave me lunch on Wednesday. What's my meal allowance for Wednesday?",
+    "reference": "$52.50 ($75 reduced by 30% for the provided lunch).",
+    "category": "calculation",
+    "expected_sections": ["5. Meals While Traveling"]
+  }
+]

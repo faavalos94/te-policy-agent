@@ -23,7 +23,7 @@ Employees receive a daily meal allowance on travel days:
 - All other U.S. cities: $75 per day
 - International: the U.S. government per diem meals rate for that city
 
-On the first and last day of a trip, the allowance is 75% of the daily amount. A one-day trip is also paid at 75%. Meals provided at no cost (for example, by a conference or airline) are not reimbursable. Alcohol is not reimbursable under the daily meal allowance.
+On the first and last day of a trip, the allowance is 75% of the daily amount. A one-day trip is also paid at 75%. Meals provided at no cost (for example, by a conference or airline) are not reimbursable, and that day's allowance is reduced by 20% for breakfast, 30% for lunch, and 50% for dinner. Alcohol is not reimbursable under the daily meal allowance.
 
 ## 6. Business Meals and Entertainment
 Meals with clients or prospects are reimbursable up to $100 per person (including yourself), including tax and tip. The expense report must list every attendee's name and company, and the business purpose. Alcohol is reimbursable only at client meals, up to two drinks per person. Team meals require manager approval in advance and are limited to $50 per person. Gifts to clients may not exceed $75 per recipient per year.

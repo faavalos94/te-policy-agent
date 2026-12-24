@@ -10,7 +10,7 @@ from policy_bot import MODEL, get_reply, load_policy
 load_dotenv()
 client = Anthropic()
 
-CASE_FILES = ["eval_cases.json", "eval_cases_hard.json", "eval_cases_round2.json"]
+CASE_FILES = ["eval_cases.json", "eval_cases_hard.json", "eval_cases_round2.json", "eval_cases_feedback.json"]
 
 JUDGE_SCHEMA = {
     "type": "object",

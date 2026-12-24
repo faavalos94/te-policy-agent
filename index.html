@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T&amp;E Policy Assistant</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 720px; height: 100dvh; padding: 16px; display: flex; flex-direction: column; gap: 12px; font: 16px/1.5 system-ui, sans-serif; color: #1c2b2a; background: #f5f7f6; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { font-size: 20px; margin: 0; }
+  .note { font-size: 14px; color: #52625f; margin: 0; }
+  #chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .message { max-width: 85%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .user { align-self: flex-end; background: #14594f; color: white; }
+  .bot { align-self: flex-start; background: white; border: 1px solid #d5dddb; }
+  .error { align-self: flex-start; background: #fdecea; color: #8a1c12; }
+  .feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #52625f; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid #9fb0ac; border-radius: 8px; background: white; color: inherit; }
+  button { padding: 8px 14px; font: inherit; border: 1px solid #14594f; border-radius: 8px; background: white; color: #14594f; cursor: pointer; }
+  button.primary { background: #14594f; color: white; }
+  button:disabled { opacity: 0.5; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <h1>T&amp;E Policy Assistant</h1>
+  <button id="new" type="button">New chat</button>
+</header>
+<p class="note">Demo using a fictional company's policy. Questions and answers are saved to improve it, so please don't enter real company or personal information.</p>
+<input id="code" type="password" placeholder="Access code" aria-label="Access code" style="flex: none">
+<main id="chat" aria-live="polite"></main>
+<form id="form">
+  <input id="question" maxlength="1000" placeholder="Can I expense a $300 hotel in Boston?" aria-label="Your question" autocomplete="off" required>
+  <button id="send" class="primary">Ask</button>
+</form>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let conversationId = null;
+
+async function post(url, body) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Access-Code": $("code").value.trim() },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : "That question couldn't be sent.");
+  }
+  return data;
+}
+
+function addMessage(kind, text) {
+  const box = document.createElement("div");
+  box.className = "message " + kind;
+  // Turn **bold** into <strong>. textContent keeps any HTML in the text from running.
+  text.split("**").forEach((part, i) => {
+    const node = document.createElement(i % 2 ? "strong" : "span");
+    node.textContent = part;
+    box.append(node);
+  });
+  $("chat").append(box);
+  box.scrollIntoView({ block: "end" });
+  return box;
+}
+
+function addFeedback(messageId) {
+  const row = document.createElement("div");
+  row.className = "feedback";
+
+  async function save(rating, comment) {
+    try {
+      await post("/feedback", { message_id: messageId, rating, comment });
+      return true;
+    } catch (error) {
+      addMessage("error", error.message);
+      return false;
+    }
+  }
+
+  function button(label, text, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    b.setAttribute("aria-label", label);
+    b.onclick = onClick;
+    return b;
+  }
+
+  const up = button("Helpful", "👍", async () => {
+    if (await save("up", "")) row.textContent = "Thanks for the feedback.";
+  });
+  const down = button("Not helpful", "👎", async () => {
+    if (!(await save("down", ""))) return;
+    const comment = document.createElement("input");
+    comment.placeholder = "What was wrong? (optional)";
+    comment.setAttribute("aria-label", "What was wrong?");
+    comment.maxLength = 500;
+    const send = button("Send comment", "Send", async () => {
+      if (await save("down", comment.value.trim())) row.textContent = "Thanks for the feedback.";
+    });
+    row.replaceChildren(comment, send);
+    comment.focus();
+  });
+
+  row.append(up, down);
+  $("chat").append(row);
+  row.scrollIntoView({ block: "end" });
+}
+
+$("form").onsubmit = async (event) => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (!question) return;
+
+  addMessage("user", question);
+  $("question").value = "";
+  $("send").disabled = $("new").disabled = true;
+  const waiting = addMessage("bot", "Checking the policy...");
+
+  try {
+    const data = await post("/chat", { question, conversation_id: conversationId });
+    conversationId = data.conversation_id;
+    waiting.remove();
+    addMessage("bot", data.answer);
+    addFeedback(data.message_id);
+  } catch (error) {
+    waiting.remove();
+    addMessage("error", error.message);
+    $("question").value = question;
+  }
+  $("send").disabled = $("new").disabled = false;
+  $("question").focus();
+};
+
+$("new").onclick = () => {
+  conversationId = null;
+  $("chat").replaceChildren();
+  $("question").focus();
+};
+</script>
+</body>
+</html>
