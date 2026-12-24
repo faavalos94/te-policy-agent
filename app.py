@@ -13,7 +13,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from policy_bot import get_reply, load_policy
@@ -122,6 +122,11 @@ def save_turn(conversation_id, question, answer):
 @app.get("/")
 def home():
     return FileResponse("index.html")
+
+
+@app.get("/policy")
+def show_policy():
+    return PlainTextResponse(policy)
 
 
 @app.get("/health")
