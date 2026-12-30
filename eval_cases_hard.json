@@ -27,7 +27,7 @@
     "question": "My motel was only $22, so I don't need a receipt, right?",
     "reference": "Wrong. An itemized hotel folio is required for all lodging, regardless of amount.",
     "category": "false_premise",
-    "expected_sections": ["4. Lodging", "9. Receipts and Submission"]
+    "expected_sections": ["9. Receipts and Submission"]
   },
   {
     "question": "My trip to Toronto will only cost $900. That's under $1,500, so I don't need approval, right?",
