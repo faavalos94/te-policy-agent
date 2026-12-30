@@ -17,7 +17,7 @@
   .error { align-self: flex-start; background: #fdecea; color: #8a1c12; }
   .feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #52625f; }
   form { display: flex; gap: 8px; }
-  input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid #9fb0ac; border-radius: 8px; background: white; color: inherit; }
+  input, textarea { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid #9fb0ac; border-radius: 8px; background: white; color: inherit; resize: none; }
   button { padding: 8px 14px; font: inherit; border: 1px solid #14594f; border-radius: 8px; background: white; color: #14594f; cursor: pointer; }
   button.primary { background: #14594f; color: white; }
   button:disabled { opacity: 0.5; cursor: default; }
@@ -32,7 +32,7 @@
 <input id="code" type="password" placeholder="Access code" aria-label="Access code" style="flex: none">
 <main id="chat" aria-live="polite"></main>
 <form id="form">
-  <input id="question" maxlength="1000" placeholder="Can I expense a $300 hotel in Boston?" aria-label="Your question" autocomplete="off" required>
+  <textarea id="question" rows="2" maxlength="1000" placeholder="Can I expense a $300 hotel in Boston?" aria-label="Your question" required></textarea>
   <button id="send" class="primary">Ask</button>
 </form>
 
@@ -134,6 +134,13 @@ $("form").onsubmit = async (event) => {
   }
   $("send").disabled = $("new").disabled = false;
   $("question").focus();
+};
+
+$("question").onkeydown = (event) => {
+  const onPhone = matchMedia("(pointer: coarse)").matches;
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing || onPhone) return;
+  event.preventDefault();
+  if (!$("send").disabled) $("form").requestSubmit();
 };
 
 $("new").onclick = () => {

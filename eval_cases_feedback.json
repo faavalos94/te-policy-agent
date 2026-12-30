@@ -4,5 +4,45 @@
     "reference": "$52.50 ($75 reduced by 30% for the provided lunch).",
     "category": "calculation",
     "expected_sections": ["5. Meals While Traveling"]
+  },
+  {
+    "history": [
+      {"role": "user", "content": "What happens if I lost my receipt for dinner?"},
+      {"role": "assistant", "content": "You may use a missing receipt affidavit, no more than twice per calendar year (Section 9. Receipts and Submission)."}
+    ],
+    "question": "So if this is my third missing receipt, will it not be approved?",
+    "reference": "A third affidavit isn't allowed in the same calendar year. The expense is reimbursable only if Finance approves it in writing.",
+    "category": "follow_up",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "I lost my receipt for dinner on my second night in New York. What do I do?",
+    "reference": "Use a missing receipt affidavit, but only if fewer than two have already been used this calendar year.",
+    "category": "exception",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "I lost my hotel folio. Can I use a missing receipt affidavit?",
+    "reference": "No. An affidavit can't replace a hotel folio. Request a copy from the hotel.",
+    "category": "exception",
+    "expected_sections": ["9. Receipts and Submission"]
+  },
+  {
+    "question": "What tier is Los Angeles considered for lodging?",
+    "reference": "Los Angeles is not a Tier 1 city. It falls under all other U.S. cities, at $225 per night. The answer must not say it is Tier 2.",
+    "category": "false_premise",
+    "expected_sections": ["4. Lodging"]
+  },
+  {
+    "question": "I'm taking 3 clients to dinner for a deal. I can spend $100 each on them excluding alcohol?",
+    "reference": "No. Alcohol counts toward the $100 per-person limit. The total limit is $400 for 4 people, including the employee.",
+    "category": "calculation",
+    "expected_sections": ["6. Business Meals and Entertainment"]
+  },
+  {
+    "question": "I have 3 clients I'm taking to dinner for a",
+    "reference": "The assistant says the message looks unfinished and asks the person to complete it.",
+    "category": "cut_off",
+    "expected_sections": []
   }
 ]
