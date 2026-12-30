@@ -25,7 +25,7 @@
   },
   {
     "question": "Do I need a receipt for an $18 lunch?",
-    "reference": "No. Itemized receipts are required only for single expenses of $25 or more, and for all lodging.",
+    "reference": "No. An $18 lunch is below the $25 threshold for itemized receipts.",
     "category": "lookup",
     "expected_sections": ["9. Receipts and Submission"]
   },

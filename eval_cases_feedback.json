@@ -11,7 +11,7 @@
       {"role": "assistant", "content": "You may use a missing receipt affidavit, no more than twice per calendar year (Section 9. Receipts and Submission)."}
     ],
     "question": "So if this is my third missing receipt, will it not be approved?",
-    "reference": "A third affidavit isn't allowed in the same calendar year. The expense is reimbursable only if Finance approves it in writing.",
+    "reference": "Not automatically. Only two affidavits are allowed per calendar year, so this expense needs written approval from Finance.",
     "category": "follow_up",
     "expected_sections": ["9. Receipts and Submission"]
   },
