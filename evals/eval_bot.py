@@ -5,12 +5,12 @@ from collections import defaultdict
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from policy_bot import MODEL, get_reply, load_policy
+from app.policy_bot import MODEL, get_reply, load_policy
 
 load_dotenv()
 client = Anthropic()
 
-CASE_FILES = ["eval_cases.json", "eval_cases_hard.json", "eval_cases_round2.json", "eval_cases_feedback.json"]
+CASE_FILES = ["evals/cases/eval_cases.json", "evals/cases/eval_cases_hard.json", "evals/cases/eval_cases_round2.json", "evals/cases/eval_cases_feedback.json"]
 
 JUDGE_SCHEMA = {
     "type": "object",

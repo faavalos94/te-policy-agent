@@ -6,7 +6,7 @@ A chat assistant that answers employee questions about a travel and expense poli
 
 I work on a finance team and deal with employee expenses, so I know how often policy questions turn on an exception, an approval, or a bit of math. This project handles those questions and sends people to Finance when the policy has no answer.
 
-The company and its [policy](policy.md) are fictional. No employer data is used.
+The company and its [policy](app/policy.md) are fictional. No employer data is used.
 
 ## Results
 
@@ -93,25 +93,26 @@ ACCESS_CODE=any-code-you-choose
 Start the app, then open http://127.0.0.1:8000:
 
 ```bash
-fastapi dev app.py
+fastapi dev app/main.py
 ```
 
 Run the evaluation:
 
 ```bash
-python eval_bot.py
+python -m evals.eval_bot
 ```
 
 ## Main files
 
 | File | Purpose |
 |---|---|
-| `policy.md` | The fictional policy |
-| `policy_bot.py` | Prompt and Claude API call |
-| `app.py`, `index.html` | Web server and chat page |
-| `eval_bot.py`, `eval_cases*.json` | Evaluation and labeled questions |
-| `repeat_case.py` | Runs one question 10 times to see how often it passes |
-| `review_all.py`, `review_feedback.py` | Review saved conversations and ratings |
+| `app/main.py`, `app/index.html` | Web server and chat page |
+| `app/policy_bot.py` | Prompt and Claude API call |
+| `app/policy.md` | The fictional policy |
+| `evals/eval_bot.py`, `evals/cases/` | Evaluation and labeled questions |
+| `evals/check_cases.py` | Checks the original question file for missing fields and unknown sections |
+| `evals/repeat_case.py` | Runs one question 10 times to see how often it passes |
+| `scripts/review_all.py`, `scripts/review_feedback.py` | Review saved conversations and ratings |
 
 ## How I used AI
 

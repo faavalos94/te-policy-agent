@@ -16,7 +16,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
-from policy_bot import get_reply, load_policy
+from app.policy_bot import get_reply, load_policy
 
 load_dotenv()
 ACCESS_CODE = os.environ["ACCESS_CODE"]
@@ -121,7 +121,7 @@ def save_turn(conversation_id, question, answer):
 
 @app.get("/")
 def home():
-    return FileResponse("index.html")
+    return FileResponse("app/index.html")
 
 
 @app.get("/policy")

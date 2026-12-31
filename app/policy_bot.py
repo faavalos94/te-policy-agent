@@ -26,7 +26,7 @@ Rules:
 </policy>"""
 
 
-def load_policy(path="policy.md"):
+def load_policy(path="app/policy.md"):
     with open(path) as f:
         return f.read()
 

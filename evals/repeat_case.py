@@ -1,12 +1,12 @@
 import sys
 
-from eval_bot import judge, load_cases
-from policy_bot import get_reply, load_policy
+from evals.eval_bot import judge, load_cases
+from app.policy_bot import get_reply, load_policy
 
 RUNS = 10
 
 if len(sys.argv) < 2:
-    sys.exit('Usage: python repeat_case.py "part of the question"')
+    sys.exit('Usage: python -m evals.repeat_case "part of the question"')
 
 search = sys.argv[1].lower()
 policy = load_policy()

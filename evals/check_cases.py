@@ -9,9 +9,9 @@ def load_section_titles(path):
 
 
 def main():
-    with open("eval_cases.json") as f:
+    with open("evals/cases/eval_cases.json") as f:
         cases = json.load(f)
-    titles = load_section_titles("policy.md")
+    titles = load_section_titles("app/policy.md")
     print(f"Section titles: {titles}")
 
     problems = 0

@@ -10,4 +10,4 @@ COPY . .
 RUN useradd appuser && mkdir -p data && chown appuser data
 USER appuser
 
-CMD ["fastapi", "run", "app.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
