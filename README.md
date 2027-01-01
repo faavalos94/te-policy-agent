@@ -69,7 +69,7 @@ A round of prompt changes scored 106 of 108 before and 107 of 108 after (54 ques
 - The judge is the same model that writes the answers, and I checked its failures more closely than its passes.
 - Three testers is a small group.
 - Everyone shares one access code. A company version would need individual sign-in, a data retention policy, and a security review.
-- There are no automated tests for the web app yet.
+- The automated tests cover only the basics: page loading, access control, saving answers, and the per-minute limit.
 
 ## Run it locally
 
@@ -102,6 +102,12 @@ Run the evaluation:
 python -m evals.eval_bot
 ```
 
+Run the tests (no API usage):
+
+```bash
+python -m pytest
+```
+
 ## Main files
 
 | File | Purpose |
@@ -112,6 +118,7 @@ python -m evals.eval_bot
 | `evals/eval_bot.py`, `evals/cases/` | Evaluation and labeled questions |
 | `evals/check_cases.py` | Checks the original question file for missing fields and unknown sections |
 | `evals/repeat_case.py` | Runs one question 10 times to see how often it passes |
+| `tests/` | Automated tests for the web app |
 | `scripts/review_all.py`, `scripts/review_feedback.py` | Review saved conversations and ratings |
 
 ## How I used AI
